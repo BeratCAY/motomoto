@@ -1,1 +1,14 @@
 /* here you can put your own css to customize and override the theme */
+@media (min-width: 992px) {
+  .header .site-logo {
+    margin-right: 25px !important;
+  }
+  .header-navigation {
+    float: right !important;
+    margin-right: 0 !important;
+  }
+  .header-navigation > ul > li > a {
+    padding: 29px 9px 28px !important;
+    font-size: 13.5px !important;
+  }
+}
