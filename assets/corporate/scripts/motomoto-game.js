@@ -4,8 +4,7 @@
   const STORAGE_BEST = "motomoto_oyun_rekor";
   let bestScore = parseInt(localStorage.getItem(STORAGE_BEST) || "0", 10);
 
-  // Stil ekle
-  const style = document.createElement("style");
+const style = document.createElement("style");
   style.textContent = `
     #mm-game-launcher {
       position: fixed;
@@ -158,8 +157,7 @@
   `;
   document.head.appendChild(style);
 
-  // Başlatıcı Buton
-  const launcher = document.createElement("button");
+const launcher = document.createElement("button");
   launcher.id = "mm-game-launcher";
   launcher.type = "button";
   launcher.innerHTML = `
@@ -171,8 +169,7 @@
   `;
   document.body.appendChild(launcher);
 
-  // Oyun Modalı
-  const modal = document.createElement("div");
+const modal = document.createElement("div");
   modal.id = "mm-game-modal";
   modal.innerHTML = `
     <div class="mm-game-box">
@@ -278,7 +275,7 @@
   }
 
   function drawMoto(x, y) {
-    // Far ışığı konisi
+    
     const grad = ctx.createLinearGradient(x, y - 20, x, y - 135);
     grad.addColorStop(0, "rgba(255, 248, 190, 0.38)");
     grad.addColorStop(1, "rgba(255, 248, 190, 0)");
@@ -291,27 +288,23 @@
     ctx.closePath();
     ctx.fill();
 
-    // Tekerlekler
-    ctx.fillStyle = "#090a0d";
+ctx.fillStyle = "#090a0d";
     ctx.fillRect(x - 5, y - 32, 10, 18);
     ctx.fillRect(x - 6, y + 14, 12, 18);
 
-    // Gövde
-    ctx.fillStyle = "#E84D1C";
+ctx.fillStyle = "#E84D1C";
     ctx.beginPath();
     ctx.roundRect(x - 11, y - 20, 22, 42, 8);
     ctx.fill();
 
-    // Gidon
-    ctx.strokeStyle = "#cbd5e1";
+ctx.strokeStyle = "#cbd5e1";
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(x - 18, y - 10);
     ctx.lineTo(x + 18, y - 10);
     ctx.stroke();
 
-    // Sürücü Kaskı
-    ctx.fillStyle = "#ffffff";
+ctx.fillStyle = "#ffffff";
     ctx.beginPath();
     ctx.arc(x, y + 2, 10, 0, Math.PI * 2);
     ctx.fill();
@@ -325,13 +318,11 @@
     ctx.roundRect(o.x - o.w / 2, o.y - o.h / 2, o.w, o.h, 8);
     ctx.fill();
 
-    // Ön ve arka cam
-    ctx.fillStyle = "#0f172a";
+ctx.fillStyle = "#0f172a";
     ctx.fillRect(o.x - 16, o.y - 16, 32, 14);
     ctx.fillRect(o.x - 15, o.y + 12, 30, 10);
 
-    // Stop lambaları
-    ctx.fillStyle = "#ef4444";
+ctx.fillStyle = "#ef4444";
     ctx.fillRect(o.x - 18, o.y + o.h / 2 - 4, 10, 4);
     ctx.fillRect(o.x + 8, o.y + o.h / 2 - 4, 10, 4);
   }
@@ -357,17 +348,14 @@
     if (!running) return;
     frameCount++;
 
-    // Asfalt zemin
-    ctx.fillStyle = "#1e222b";
+ctx.fillStyle = "#1e222b";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Kenar çizgileri
-    ctx.fillStyle = "#E84D1C";
+ctx.fillStyle = "#E84D1C";
     ctx.fillRect(14, 0, 5, canvas.height);
     ctx.fillRect(canvas.width - 19, 0, 5, canvas.height);
 
-    // Şerit çizgileri
-    roadOffset = (roadOffset + speed) % 44;
+roadOffset = (roadOffset + speed) % 44;
     ctx.strokeStyle = "rgba(255,255,255,0.28)";
     ctx.lineWidth = 3;
     ctx.setLineDash([22, 22]);
@@ -380,12 +368,10 @@
     });
     ctx.setLineDash([]);
 
-    // Dalga oluşturma
-    const spawnInterval = Math.max(42, Math.floor(85 - speed * 4));
+const spawnInterval = Math.max(42, Math.floor(85 - speed * 4));
     if (frameCount % spawnInterval === 0) spawnWave();
 
-    // Bonus kasklar
-    for (let i = bonuses.length - 1; i >= 0; i--) {
+for (let i = bonuses.length - 1; i >= 0; i--) {
       const b = bonuses[i];
       b.y += speed;
       ctx.fillStyle = "#f59e0b";
@@ -410,8 +396,7 @@
       }
     }
 
-    // Araç engelleri
-    for (let i = obstacles.length - 1; i >= 0; i--) {
+for (let i = obstacles.length - 1; i >= 0; i--) {
       const o = obstacles[i];
       o.y += speed * 1.12;
       drawCar(o);
@@ -427,12 +412,10 @@
       }
     }
 
-    // Oyuncu yumuşak şerit geçişi
-    playerX += (LANES[currentLane] - playerX) * 0.25;
+playerX += (LANES[currentLane] - playerX) * 0.25;
     drawMoto(playerX, playerY);
 
-    // Efekt parçacıkları
-    for (let i = particles.length - 1; i >= 0; i--) {
+for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.x += p.vx;
       p.y += p.vy;
@@ -497,3 +480,4 @@
     else if (clickX >= rect.width / 2 && currentLane < 2) currentLane++;
   });
 })();
+

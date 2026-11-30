@@ -673,9 +673,7 @@
     closeModalById("mmCartModal");
   };
 
-  /* ==================== SİPARİŞ TAKİP MODALI ==================== */
-
-  window.motomotoOpenTrackModal = function (prefillCode) {
+window.motomotoOpenTrackModal = function (prefillCode) {
     var orders = getOrders();
     var body = document.getElementById("mm-track-modal-body");
     if (!body) return;
@@ -821,9 +819,7 @@
       "</div>";
   };
 
-  /* ==================== FAVORİLERİM (İSTEK LİSTESİ) ==================== */
-
-  window.motomotoToggleFav = function (product) {
+window.motomotoToggleFav = function (product) {
     if (!product || !product.id) return;
     var favs = getFavs();
     var idx = favs.findIndex(function (f) {
@@ -921,9 +917,7 @@
     openModalById("mmSizeGuideModal");
   };
 
-  /* ==================== ÜST MENÜ VE MODALLARI ENJEKTE ET ==================== */
-
-  function injectUI() {
+function injectUI() {
     var navList = document.querySelector(".pre-header .additional-nav ul");
     if (navList && !document.getElementById("mm-topbar-cart-li")) {
       var trackLi = document.createElement("li");
@@ -1007,9 +1001,7 @@
     updateBadges();
   }
 
-  /* ==================== ÜRÜN KARTLARI (SEPET + FAVORİ) ==================== */
-
-  function enhanceProductCards() {
+function enhanceProductCards() {
     var cards = document.querySelectorAll(".product-item");
     cards.forEach(function (card) {
       if (card.getAttribute("data-mm-cart-ready") === "1") return;
@@ -1058,9 +1050,7 @@
     syncFavoriteIcons();
   }
 
-  /* ==================== ÜRÜN DETAY (BEDEN SEÇİMİ + REHBER + SEPET) ==================== */
-
-  function enhanceDetailPage() {
+function enhanceDetailPage() {
     if (window.location.pathname.indexOf("urun-detay") === -1) return;
     if (document.getElementById("mm-detail-cart-box")) return;
 
@@ -1187,9 +1177,7 @@
     };
   }
 
-  /* ==================== ÜRÜNLER SAYFASI ANLIK ARAMA VE SIRALAMA ==================== */
-
-  function enhanceCatalogFilter() {
+function enhanceCatalogFilter() {
     if (window.location.pathname.toLowerCase().indexOf("urunler") === -1) return;
     if (document.getElementById("mm-catalog-toolbar")) return;
 
@@ -1262,9 +1250,7 @@
     document.getElementById("mm-catalog-sort").onchange = applyFilterAndSort;
   }
 
-  /* ==================== YÖNETİM PANELİ: GELEN SİPARİŞLER ==================== */
-
-  window.motomotoUpdateOrderStatus = function (orderCode, newStatus) {
+window.motomotoUpdateOrderStatus = function (orderCode, newStatus) {
     var orders = getOrders();
     var target = orders.find(function (o) { return o.orderCode === orderCode; });
     if (!target) return;
@@ -1406,7 +1392,5 @@
     observer.observe(document.body, { childList: true, subtree: true });
   });
 })();
-
-
 
 
