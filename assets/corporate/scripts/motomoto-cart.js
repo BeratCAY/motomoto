@@ -127,6 +127,32 @@
     renderCartModal();
   };
 
+  window.motomotoTogglePaymentFields = function () {
+    var paySelect = document.getElementById("mm-ship-payment");
+    var cardBox = document.getElementById("mm-card-box");
+    var ibanBox = document.getElementById("mm-iban-box");
+    if (!paySelect || !cardBox || !ibanBox) return;
+
+    var val = paySelect.value;
+    cardBox.style.display = val === "Kredi / Banka Kartı" ? "block" : "none";
+    ibanBox.style.display = val === "Havale / EFT" ? "block" : "none";
+  };
+
+  window.motomotoFormatCardNumber = function (input) {
+    var digits = input.value.replace(/\D/g, "").slice(0, 16);
+    var parts = digits.match(/.{1,4}/g);
+    input.value = parts ? parts.join(" ") : "";
+  };
+
+  window.motomotoFormatExpiry = function (input) {
+    var digits = input.value.replace(/\D/g, "").slice(0, 4);
+    if (digits.length >= 3) {
+      input.value = digits.slice(0, 2) + "/" + digits.slice(2);
+    } else {
+      input.value = digits;
+    }
+  };
+
   window.motomotoShowCheckoutForm = function () {
     var cart = getCart();
     if (!cart.length) return;
@@ -142,7 +168,7 @@
     if (!body || !footer) return;
 
     body.innerHTML =
-      '<div style="background:#f8f9fa;border:1px solid #e5e5e5;border-left:4px solid #E84D1C;padding:10px 14px;border-radius:3px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
+      '<div style="background:#f8f9fa;border:1px solid #e5e5e5;border-left:4px solid #E84D1C;padding:10px 14px;border-radius:3px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
       '<span style="font-size:13px;color:#333;"><i class="fa fa-shopping-bag" style="color:#E84D1C;margin-right:6px;"></i><strong>' +
       cart.length +
       "</strong> kalem ürün (" +
@@ -170,12 +196,41 @@
       "</div></div>" +
       '<div class="col-sm-6"><div class="form-group">' +
       '<label style="font-size:12px;font-weight:700;color:#272626;">Ödeme Yöntemi <span style="color:#E84D1C;">*</span></label>' +
-      '<select id="mm-ship-payment" class="form-control">' +
+      '<select id="mm-ship-payment" class="form-control" onchange="motomotoTogglePaymentFields()">' +
       '<option value="Kredi / Banka Kartı">Kredi / Banka Kartı (3D Secure)</option>' +
       '<option value="Havale / EFT">Havale / EFT</option>' +
       '<option value="Kapıda Ödeme">Kapıda Nakit / Kart ile Ödeme</option>' +
       "</select>" +
       "</div></div>" +
+      "</div>" +
+      '<div id="mm-card-box" style="background:#f9f9f9;border:1px solid #e0e0e0;border-left:4px solid #272626;padding:12px 14px;border-radius:4px;margin-bottom:14px;">' +
+      '<div style="font-size:13px;font-weight:700;color:#272626;margin-bottom:10px;"><i class="fa fa-credit-card" style="color:#E84D1C;margin-right:6px;"></i>Kart Bilgileri</div>' +
+      '<div class="row">' +
+      '<div class="col-sm-6"><div class="form-group">' +
+      '<label style="font-size:12px;font-weight:700;color:#272626;">Kart Üzerindeki İsim <span style="color:#E84D1C;">*</span></label>' +
+      '<input type="text" id="mm-card-holder" class="form-control" placeholder="AD SOYAD" style="text-transform:uppercase;">' +
+      "</div></div>" +
+      '<div class="col-sm-6"><div class="form-group">' +
+      '<label style="font-size:12px;font-weight:700;color:#272626;">Kart Numarası <span style="color:#E84D1C;">*</span></label>' +
+      '<input type="text" id="mm-card-number" class="form-control" maxlength="19" placeholder="0000 0000 0000 0000" oninput="motomotoFormatCardNumber(this)">' +
+      "</div></div>" +
+      "</div>" +
+      '<div class="row">' +
+      '<div class="col-sm-6"><div class="form-group" style="margin-bottom:6px;">' +
+      '<label style="font-size:12px;font-weight:700;color:#272626;">Son Kullanma Tarihi <span style="color:#E84D1C;">*</span></label>' +
+      '<input type="text" id="mm-card-expiry" class="form-control" maxlength="5" placeholder="AA/YY" oninput="motomotoFormatExpiry(this)">' +
+      "</div></div>" +
+      '<div class="col-sm-6"><div class="form-group" style="margin-bottom:6px;">' +
+      '<label style="font-size:12px;font-weight:700;color:#272626;">Güvenlik Kodu (CVV) <span style="color:#E84D1C;">*</span></label>' +
+      '<input type="password" id="mm-card-cvv" class="form-control" maxlength="3" placeholder="***" oninput="this.value=this.value.replace(/\\D/g,\'\').slice(0,3)">' +
+      "</div></div>" +
+      "</div>" +
+      '<div style="font-size:11px;color:#666;margin-top:4px;"><i class="fa fa-lock" style="color:#27ae60;margin-right:4px;"></i>256-bit SSL güvenlik simülasyonu: Kart numaranız gizlenerek işlenir, tarayıcıda saklanmaz.</div>' +
+      "</div>" +
+      '<div id="mm-iban-box" style="display:none;background:#fef9e7;border:1px solid #f9e79f;border-left:4px solid #f39c12;padding:11px 14px;border-radius:4px;margin-bottom:14px;font-size:12px;color:#7d6608;">' +
+      '<strong><i class="fa fa-university"></i> MOTOMOTO Banka Hesap Bilgileri:</strong><br>' +
+      "Alıcı: <strong>MOTOMOTO Motosiklet Ekipmanları A.Ş.</strong><br>" +
+      "IBAN: <strong>TR45 0006 2000 4120 0006 2987 14</strong> (Açıklama kısmına sipariş kodunu yazınız.)" +
       "</div>" +
       '<div class="form-group">' +
       '<label style="font-size:12px;font-weight:700;color:#272626;">Açık Teslimat Adresi <span style="color:#E84D1C;">*</span></label>' +
@@ -189,7 +244,7 @@
     footer.innerHTML =
       '<button type="button" class="btn btn-default pull-left" onclick="motomotoBackToCart()"><i class="fa fa-arrow-left"></i> Sepete Dön</button>' +
       '<button type="button" class="btn btn-default" onclick="motomotoCloseCart()">İptal</button> ' +
-      '<button type="button" class="btn" style="background:#27ae60;color:#fff;font-weight:700;" onclick="motomotoSubmitOrder()"><i class="fa fa-check"></i> Siparişi Onayla</button>';
+      '<button type="button" class="btn" style="background:#27ae60;color:#fff;font-weight:700;" onclick="motomotoSubmitOrder()"><i class="fa fa-check"></i> Ödemeyi Yap ve Siparişi Onayla</button>';
   };
 
   window.motomotoBackToCart = function () {
@@ -214,6 +269,24 @@
       return;
     }
 
+    var maskedCard = "";
+    if (payment === "Kredi / Banka Kartı") {
+      var cardHolder = (document.getElementById("mm-card-holder").value || "").trim();
+      var cardDigits = (document.getElementById("mm-card-number").value || "").replace(/\D/g, "");
+      var cardExpiry = (document.getElementById("mm-card-expiry").value || "").trim();
+      var cardCvv = (document.getElementById("mm-card-cvv").value || "").replace(/\D/g, "");
+
+      if (!cardHolder || cardDigits.length < 16 || cardExpiry.length < 5 || cardCvv.length < 3) {
+        if (errBox) {
+          errBox.style.display = "block";
+          errBox.innerHTML =
+            '<i class="fa fa-exclamation-triangle"></i> Lütfen <strong>Kart Üzerindeki İsim, 16 Haneli Kart Numarası, Son Kullanma Tarihi (AA/YY) ve 3 Haneli CVV</strong> bilgilerini eksiksiz girin.';
+        }
+        return;
+      }
+      maskedCard = "**** **** **** " + cardDigits.slice(-4);
+    }
+
     var cart = getCart();
     if (!cart.length) return;
 
@@ -223,6 +296,7 @@
     var shipping = subtotal >= FREE_SHIPPING_LIMIT ? 0 : SHIPPING_COST;
     var total = subtotal + shipping;
     var orderCode = "MM-2026-" + Math.floor(1000 + Math.random() * 9000);
+    var paymentSummary = maskedCard ? payment + " (" + maskedCard + ")" : payment;
 
     try {
       var orders = JSON.parse(localStorage.getItem(ORDERS_KEY)) || [];
@@ -232,7 +306,7 @@
         phone: phone,
         city: city,
         address: address,
-        payment: payment,
+        payment: paymentSummary,
         note: note,
         total: total,
         items: cart,
@@ -249,7 +323,7 @@
       body.innerHTML =
         '<div style="text-align:center;padding:15px 10px;">' +
         '<i class="fa fa-check-circle" style="font-size:50px;color:#27ae60;margin-bottom:10px;"></i>' +
-        '<h3 style="margin-top:0;color:#272626;font-weight:700;">Siparişiniz Başarıyla Alındı!</h3>' +
+        '<h3 style="margin-top:0;color:#272626;font-weight:700;">Ödemeniz ve Siparişiniz Onaylandı!</h3>' +
         '<p style="color:#555;font-size:14px;margin-bottom:14px;">Sipariş Numaranız: <strong style="color:#E84D1C;">#' +
         orderCode +
         "</strong></p>" +
@@ -264,15 +338,15 @@
         " — " +
         escapeHtml(city) +
         "</div>" +
-        '<div style="margin-bottom:6px;"><strong>Ödeme Yöntemi:</strong> ' +
-        escapeHtml(payment) +
+        '<div style="margin-bottom:6px;"><strong>Ödeme Bilgisi:</strong> ' +
+        escapeHtml(paymentSummary) +
         "</div>" +
         (note
           ? '<div style="margin-bottom:6px;"><strong>Sipariş Notu:</strong> ' +
             escapeHtml(note) +
             "</div>"
           : "") +
-        '<div style="border-top:1px dashed #ccc;padding-top:8px;margin-top:8px;font-size:15px;"><strong>Toplam Tutar:</strong> <span style="color:#E84D1C;font-weight:700;">' +
+        '<div style="border-top:1px dashed #ccc;padding-top:8px;margin-top:8px;font-size:15px;"><strong>Ödenen Toplam Tutar:</strong> <span style="color:#E84D1C;font-weight:700;">' +
         formatPrice(total) +
         "</span></div>" +
         "</div>" +
@@ -388,7 +462,7 @@
     footer.innerHTML =
       '<button type="button" class="btn btn-default pull-left" onclick="motomotoClearCart()"><i class="fa fa-trash-o"></i> Sepeti Temizle</button>' +
       '<button type="button" class="btn btn-default" onclick="motomotoCloseCart()">Alışverişe Devam Et</button> ' +
-      '<button type="button" class="btn" style="background:#E84D1C;color:#fff;font-weight:700;" onclick="motomotoShowCheckoutForm()">Teslimat Bilgilerine Geç <i class="fa fa-arrow-right"></i></button>';
+      '<button type="button" class="btn" style="background:#E84D1C;color:#fff;font-weight:700;" onclick="motomotoShowCheckoutForm()">Teslimat ve Ödemeye Geç <i class="fa fa-arrow-right"></i></button>';
   }
 
   window.motomotoOpenCart = function () {
