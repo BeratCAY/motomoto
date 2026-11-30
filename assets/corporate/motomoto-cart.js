@@ -210,4 +210,382 @@
       if (errBox) {
         errBox.style.display = "block";
         errBox.innerHTML =
-          '<i class="fa fa-exclamation-triangle"></i> Lütfen <strong>Ad Soyad, Telefon, İl/İlçe ve
+          '<i class="fa fa-exclamation-triangle"></i> Lütfen <strong>Ad Soyad, Telefon, İl/İlçe ve Açık Teslimat Adresi</strong> alanlarını eksiksiz doldurun.';
+      }
+      return;
+    }
+
+    var cart = getCart();
+    if (!cart.length) return;
+
+    var subtotal = cart.reduce(function (s, item) {
+      return s + item.price * item.qty;
+    }, 0);
+    var shipping = subtotal >= FREE_SHIPPING_LIMIT ? 0 : SHIPPING_COST;
+    var total = subtotal + shipping;
+    var orderCode = "MM-2026-" + Math.floor(1000 + Math.random() * 9000);
+
+    try {
+      var orders = JSON.parse(localStorage.getItem(ORDERS_KEY)) || [];
+      orders.unshift({
+        orderCode: orderCode,
+        customer: name,
+        phone: phone,
+        city: city,
+        address: address,
+        payment: payment,
+        note: note,
+        total: total,
+        items: cart,
+        date: new Date().toLocaleString("tr-TR"),
+      });
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+    } catch (e) {}
+
+    saveCart([]);
+
+    var body = document.getElementById("mm-cart-modal-body");
+    var footer = document.getElementById("mm-cart-modal-footer");
+    if (body) {
+      body.innerHTML =
+        '<div style="text-align:center;padding:15px 10px;">' +
+        '<i class="fa fa-check-circle" style="font-size:50px;color:#27ae60;margin-bottom:10px;"></i>' +
+        '<h3 style="margin-top:0;color:#272626;font-weight:700;">Siparişiniz Başarıyla Alındı!</h3>' +
+        '<p style="color:#555;font-size:14px;margin-bottom:14px;">Sipariş Numaranız: <strong style="color:#E84D1C;">#' +
+        orderCode +
+        "</strong></p>" +
+        '<div style="text-align:left;background:#f9f9f9;border:1px solid #e5e5e5;border-radius:4px;padding:14px;max-width:520px;margin:0 auto;font-size:13px;color:#333;">' +
+        '<div style="margin-bottom:6px;"><strong>Alıcı:</strong> ' +
+        escapeHtml(name) +
+        " (" +
+        escapeHtml(phone) +
+        ")</div>" +
+        '<div style="margin-bottom:6px;"><strong>Teslimat Adresi:</strong> ' +
+        escapeHtml(address) +
+        " — " +
+        escapeHtml(city) +
+        "</div>" +
+        '<div style="margin-bottom:6px;"><strong>Ödeme Yöntemi:</strong> ' +
+        escapeHtml(payment) +
+        "</div>" +
+        (note
+          ? '<div style="margin-bottom:6px;"><strong>Sipariş Notu:</strong> ' +
+            escapeHtml(note) +
+            "</div>"
+          : "") +
+        '<div style="border-top:1px dashed #ccc;padding-top:8px;margin-top:8px;font-size:15px;"><strong>Toplam Tutar:</strong> <span style="color:#E84D1C;font-weight:700;">' +
+        formatPrice(total) +
+        "</span></div>" +
+        "</div>" +
+        '<p style="color:#777;font-size:12px;margin-top:12px;">Ekipmanlarınız İzmit Merkez Depomuzdan hazırlanarak adresinize kargolanacaktır.</p>' +
+        "</div>";
+    }
+    if (footer) {
+      footer.innerHTML =
+        '<button type="button" class="btn" style="background:#272626;color:#fff;" onclick="motomotoCloseCart()">Kapat</button>';
+    }
+  };
+
+  function renderCartModal() {
+    var cart = getCart();
+    var body = document.getElementById("mm-cart-modal-body");
+    var footer = document.getElementById("mm-cart-modal-footer");
+    if (!body || !footer) return;
+
+    if (cart.length === 0) {
+      body.innerHTML =
+        '<div style="text-align:center;padding:35px 15px;color:#777;">' +
+        '<i class="fa fa-shopping-cart" style="font-size:44px;color:#ccc;margin-bottom:12px;"></i>' +
+        '<p style="font-size:15px;margin-bottom:6px;">Sepetinizde henüz ürün bulunmuyor.</p>' +
+        '<p style="font-size:12px;color:#999;">2.500 TL ve üzeri alışverişlerinizde kargo ücretsizdir.</p>' +
+        "</div>";
+      footer.innerHTML =
+        '<a href="urunler.html" class="btn" style="background:#E84D1C;color:#fff;">Ürünleri İncele</a> ' +
+        '<button type="button" class="btn btn-default" onclick="motomotoCloseCart()">Kapat</button>';
+      return;
+    }
+
+    var subtotal = 0;
+    var rowsHtml = "";
+
+    cart.forEach(function (item) {
+      var lineTotal = item.price * item.qty;
+      subtotal += lineTotal;
+      var imgTag = item.image
+        ? '<img src="' +
+          item.image +
+          '" alt="" style="width:52px;height:52px;object-fit:contain;border:1px solid #eee;border-radius:3px;padding:2px;background:#fff;">'
+        : '<div style="width:52px;height:52px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;border-radius:3px;"><i class="fa fa-motorcycle" style="color:#E84D1C;"></i></div>';
+
+      rowsHtml +=
+        "<tr>" +
+        '<td style="vertical-align:middle;width:62px;">' +
+        imgTag +
+        "</td>" +
+        '<td style="vertical-align:middle;"><strong style="color:#272626;font-size:13px;">' +
+        escapeHtml(item.name) +
+        '</strong><br><span style="color:#777;font-size:12px;">Birim: ' +
+        formatPrice(item.price) +
+        "</span></td>" +
+        '<td style="vertical-align:middle;white-space:nowrap;text-align:center;">' +
+        '<button type="button" onclick="motomotoChangeQty(\'' +
+        item.id +
+        '\', -1)" style="width:26px;height:26px;border:1px solid #ddd;background:#f8f8f8;cursor:pointer;font-weight:700;">-</button>' +
+        '<span style="display:inline-block;min-width:28px;text-align:center;font-weight:700;">' +
+        item.qty +
+        "</span>" +
+        '<button type="button" onclick="motomotoChangeQty(\'' +
+        item.id +
+        '\', 1)" style="width:26px;height:26px;border:1px solid #ddd;background:#f8f8f8;cursor:pointer;font-weight:700;">+</button>' +
+        "</td>" +
+        '<td style="vertical-align:middle;text-align:right;font-weight:700;color:#E84D1C;white-space:nowrap;">' +
+        formatPrice(lineTotal) +
+        "</td>" +
+        '<td style="vertical-align:middle;text-align:center;width:36px;">' +
+        '<button type="button" title="Ürünü Sil" onclick="motomotoRemoveItem(\'' +
+        item.id +
+        '\')" style="border:none;background:transparent;color:#c0392b;cursor:pointer;font-size:15px;"><i class="fa fa-trash"></i></button>' +
+        "</td>" +
+        "</tr>";
+    });
+
+    var remaining = Math.max(0, FREE_SHIPPING_LIMIT - subtotal);
+    var pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_LIMIT) * 100));
+    var shipping = remaining === 0 ? 0 : SHIPPING_COST;
+    var grandTotal = subtotal + shipping;
+
+    var shippingBanner =
+      remaining === 0
+        ? '<div style="background:#eafaf1;border:1px solid #27ae60;color:#1e8449;padding:10px 12px;border-radius:4px;margin-bottom:14px;font-size:13px;">' +
+          '<i class="fa fa-truck"></i> Tebrikler! <strong>2.500 TL üzeri Ücretsiz Kargo</strong> avantajı kazandınız.' +
+          '<div style="height:6px;background:#d4efdf;border-radius:3px;margin-top:6px;overflow:hidden;"><div style="width:100%;height:100%;background:#27ae60;"></div></div></div>'
+        : '<div style="background:#fef5f1;border:1px solid #f5b7a1;color:#a04000;padding:10px 12px;border-radius:4px;margin-bottom:14px;font-size:13px;">' +
+          '<i class="fa fa-truck"></i> Ücretsiz kargo için sepetinize <strong>' +
+          formatPrice(remaining) +
+          "</strong> daha ürün ekleyin!" +
+          '<div style="height:6px;background:#fadbd8;border-radius:3px;margin-top:6px;overflow:hidden;"><div style="width:' +
+          pct +
+          '%;height:100%;background:#E84D1C;"></div></div></div>';
+
+    body.innerHTML =
+      shippingBanner +
+      '<div class="table-responsive"><table class="table table-hover" style="margin-bottom:10px;"><tbody>' +
+      rowsHtml +
+      "</tbody></table></div>" +
+      '<div style="border-top:2px solid #eee;padding-top:12px;text-align:right;font-size:14px;">' +
+      '<div style="margin-bottom:4px;color:#555;">Ara Toplam: <strong>' +
+      formatPrice(subtotal) +
+      "</strong></div>" +
+      '<div style="margin-bottom:6px;color:#555;">Kargo Ücreti: ' +
+      (shipping === 0
+        ? '<strong style="color:#27ae60;">Ücretsiz (0 TL)</strong>'
+        : "<strong>" + formatPrice(shipping) + "</strong>") +
+      "</div>" +
+      '<div style="font-size:18px;color:#272626;font-weight:700;">Genel Toplam: <span style="color:#E84D1C;">' +
+      formatPrice(grandTotal) +
+      "</span></div>" +
+      "</div>";
+
+    footer.innerHTML =
+      '<button type="button" class="btn btn-default pull-left" onclick="motomotoClearCart()"><i class="fa fa-trash-o"></i> Sepeti Temizle</button>' +
+      '<button type="button" class="btn btn-default" onclick="motomotoCloseCart()">Alışverişe Devam Et</button> ' +
+      '<button type="button" class="btn" style="background:#E84D1C;color:#fff;font-weight:700;" onclick="motomotoShowCheckoutForm()">Teslimat Bilgilerine Geç <i class="fa fa-arrow-right"></i></button>';
+  }
+
+  window.motomotoOpenCart = function () {
+    renderCartModal();
+    var modalEl = document.getElementById("mmCartModal");
+    if (!modalEl) return;
+    if (window.jQuery && window.jQuery.fn && window.jQuery.fn.modal) {
+      window.jQuery("#mmCartModal").modal("show");
+    } else {
+      modalEl.style.display = "block";
+      modalEl.classList.add("in");
+    }
+  };
+
+  window.motomotoCloseCart = function () {
+    var modalEl = document.getElementById("mmCartModal");
+    if (!modalEl) return;
+    if (window.jQuery && window.jQuery.fn && window.jQuery.fn.modal) {
+      window.jQuery("#mmCartModal").modal("hide");
+    } else {
+      modalEl.style.display = "none";
+      modalEl.classList.remove("in");
+    }
+  };
+
+  function injectCartUI() {
+    var navList = document.querySelector(".pre-header .additional-nav ul");
+    if (navList && !document.getElementById("mm-topbar-cart-li")) {
+      var li = document.createElement("li");
+      li.id = "mm-topbar-cart-li";
+      li.innerHTML =
+        '<a href="javascript:void(0)" onclick="motomotoOpenCart()" style="color:#E84D1C;font-weight:700;">' +
+        '<i class="fa fa-shopping-cart"></i> Sepetim (<span class="mm-cart-count">0</span>)</a>';
+      navList.appendChild(li);
+    }
+
+    if (!document.getElementById("mmCartModal")) {
+      var modalDiv = document.createElement("div");
+      modalDiv.innerHTML =
+        '<div class="modal fade" id="mmCartModal" tabindex="-1" role="dialog" aria-hidden="true">' +
+        '<div class="modal-dialog modal-lg" role="document">' +
+        '<div class="modal-content">' +
+        '<div class="modal-header" style="background:#272626;color:#fff;">' +
+        '<button type="button" class="close" onclick="motomotoCloseCart()" style="color:#fff;opacity:0.9;">&times;</button>' +
+        '<h4 class="modal-title" style="color:#fff;font-weight:700;"><i class="fa fa-shopping-cart" style="color:#E84D1C;margin-right:8px;"></i>MOTOMOTO Alışveriş Sepetim</h4>' +
+        "</div>" +
+        '<div class="modal-body" id="mm-cart-modal-body"></div>' +
+        '<div class="modal-footer" id="mm-cart-modal-footer"></div>' +
+        "</div></div></div>";
+      document.body.appendChild(modalDiv.firstChild);
+    }
+
+    updateCartBadge();
+  }
+
+  function enhanceProductCards() {
+    var cards = document.querySelectorAll(".product-item");
+    cards.forEach(function (card) {
+      if (card.getAttribute("data-mm-cart-ready") === "1") return;
+      card.setAttribute("data-mm-cart-ready", "1");
+
+      var titleEl = card.querySelector("h3 a, h3");
+      var priceEl = card.querySelector(".pi-price");
+      var imgEl = card.querySelector("img");
+      if (!titleEl || !priceEl) return;
+
+      var name = titleEl.textContent.trim();
+      var href = titleEl.getAttribute("href") || "";
+      var idMatch = href.match(/[?&]id=([^&]+)/);
+      var id = idMatch
+        ? idMatch[1]
+        : name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      var price = parsePrice(priceEl.textContent);
+      var image = imgEl ? imgEl.getAttribute("src") : "";
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.innerHTML = '<i class="fa fa-shopping-cart"></i> SEPETE EKLE';
+      btn.style.cssText =
+        "display:block;width:100%;clear:both;margin-top:10px;padding:7px 10px;background:#E84D1C;color:#fff;border:none;border-radius:2px;font-size:12px;font-weight:700;letter-spacing:0.4px;cursor:pointer;transition:background 0.2s;";
+      btn.onmouseover = function () {
+        btn.style.background = "#272626";
+      };
+      btn.onmouseout = function () {
+        btn.style.background = "#E84D1C";
+      };
+      btn.onclick = function (e) {
+        e.preventDefault();
+        window.motomotoAddToCart({
+          id: id,
+          name: name,
+          price: price,
+          image: image,
+          qty: 1,
+        });
+      };
+
+      card.appendChild(btn);
+    });
+  }
+
+  function enhanceDetailPage() {
+    if (window.location.pathname.indexOf("urun-detay") === -1) return;
+    if (document.getElementById("mm-detail-cart-box")) return;
+
+    var params = new URLSearchParams(window.location.search);
+    var urlId = params.get("id");
+    var productData = null;
+
+    try {
+      var stored = JSON.parse(localStorage.getItem("motomoto_products")) || [];
+      if (urlId) {
+        productData = stored.find(function (p) {
+          return String(p.id) === String(urlId);
+        });
+      }
+    } catch (e) {}
+
+    var titleNode = document.querySelector(
+      "#urun-baslik, .product-page h1, .product-page h2, h1"
+    );
+    var priceNode = document.querySelector(
+      "#urun-fiyat, .price strong, .pi-price"
+    );
+    var imgNode = document.querySelector(
+      "#urun-gorsel, .product-main-image img, .product-page img"
+    );
+
+    var name =
+      (productData && (productData.name || productData.ad)) ||
+      (titleNode && titleNode.textContent.trim()) ||
+      "";
+    var price =
+      (productData && (productData.price || productData.fiyat)) ||
+      (priceNode && parsePrice(priceNode.textContent)) ||
+      0;
+    var image =
+      (productData && (productData.image || productData.resim)) ||
+      (imgNode && imgNode.getAttribute("src")) ||
+      "";
+    var id =
+      urlId ||
+      (productData && productData.id) ||
+      name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+    if (!name || !priceNode) return;
+
+    var targetContainer =
+      document.querySelector(".product-page-cart") || priceNode.parentNode;
+    if (!targetContainer) return;
+
+    var box = document.createElement("div");
+    box.id = "mm-detail-cart-box";
+    box.style.cssText =
+      "margin:18px 0;padding:14px;background:#f9f9f9;border:1px solid #eee;border-left:4px solid #E84D1C;display:flex;align-items:center;gap:12px;flex-wrap:wrap;";
+    box.innerHTML =
+      '<div style="display:flex;align-items:center;border:1px solid #ddd;background:#fff;">' +
+      '<button type="button" id="mm-det-minus" style="width:32px;height:36px;border:none;background:#f4f4f4;font-weight:700;cursor:pointer;">-</button>' +
+      '<input type="text" id="mm-det-qty" value="1" readonly style="width:40px;height:36px;border:none;text-align:center;font-weight:700;background:#fff;">' +
+      '<button type="button" id="mm-det-plus" style="width:32px;height:36px;border:none;background:#f4f4f4;font-weight:700;cursor:pointer;">+</button>' +
+      "</div>" +
+      '<button type="button" id="mm-det-add" style="height:38px;padding:0 22px;background:#E84D1C;color:#fff;border:none;font-weight:700;font-size:13px;cursor:pointer;letter-spacing:0.5px;">' +
+      '<i class="fa fa-shopping-cart"></i> SEPETE EKLE</button>' +
+      '<button type="button" onclick="motomotoOpenCart()" style="height:38px;padding:0 14px;background:#272626;color:#fff;border:none;font-size:12px;cursor:pointer;">Sepeti Gör</button>';
+
+    targetContainer.appendChild(box);
+
+    var qtyInput = document.getElementById("mm-det-qty");
+    document.getElementById("mm-det-minus").onclick = function () {
+      var v = parseInt(qtyInput.value, 10) || 1;
+      if (v > 1) qtyInput.value = v - 1;
+    };
+    document.getElementById("mm-det-plus").onclick = function () {
+      var v = parseInt(qtyInput.value, 10) || 1;
+      qtyInput.value = v + 1;
+    };
+    document.getElementById("mm-det-add").onclick = function () {
+      window.motomotoAddToCart({
+        id: id,
+        name: name,
+        price: price,
+        image: image,
+        qty: parseInt(qtyInput.value, 10) || 1,
+      });
+    };
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    injectCartUI();
+    enhanceProductCards();
+    setTimeout(enhanceDetailPage, 250);
+
+    var observer = new MutationObserver(function () {
+      enhanceProductCards();
+      enhanceDetailPage();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+})();
