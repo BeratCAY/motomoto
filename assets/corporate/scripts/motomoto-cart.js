@@ -230,7 +230,7 @@
       '<div id="mm-iban-box" style="display:none;background:#fef9e7;border:1px solid #f9e79f;border-left:4px solid #f39c12;padding:11px 14px;border-radius:4px;margin-bottom:14px;font-size:12px;color:#7d6608;">' +
       '<strong><i class="fa fa-university"></i> MOTOMOTO Banka Hesap Bilgileri:</strong><br>' +
       "Alıcı: <strong>MOTOMOTO Motosiklet Ekipmanları A.Ş.</strong><br>" +
-      "IBAN: <strong>TR45 0006 2000 4120 0006 2987 14</strong> (Açıklama kısmına sipariş kodunu yazınız.)" +
+      "IBAN: <strong>TR00 0000 0000 0000 0000 0000 00</strong> (Açıklama kısmına sipariş kodunu yazınız.)" +
       "</div>" +
       '<div class="form-group">' +
       '<label style="font-size:12px;font-weight:700;color:#272626;">Açık Teslimat Adresi <span style="color:#E84D1C;">*</span></label>' +
@@ -662,3 +662,4 @@
     observer.observe(document.body, { childList: true, subtree: true });
   });
 })();
+
