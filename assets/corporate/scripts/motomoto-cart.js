@@ -1,4 +1,5 @@
 ﻿(function () {
+  if(!document.getElementById("mm-preheader-fix")){var st=document.createElement("style");st.id="mm-preheader-fix";st.textContent="@media(min-width:992px){.pre-header .row::before,.pre-header .row::after{display:none!important}.pre-header .row{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important}.pre-header .additional-shop-info,.pre-header .additional-nav{width:auto!important;float:none!important;flex:0 0 auto!important;white-space:nowrap!important}.pre-header .additional-shop-info ul,.pre-header .additional-nav ul{float:none!important;margin:0!important;display:flex!important;align-items:center!important;flex-wrap:nowrap!important}.pre-header .additional-shop-info li,.pre-header .additional-nav li{float:none!important;white-space:nowrap!important;font-size:12px!important;padding-right:9px!important;margin-right:9px!important}.pre-header .additional-shop-info li:last-child,.pre-header .additional-nav li:last-child{padding-right:0!important;margin-right:0!important}}@media(min-width:992px) and (max-width:1199px){.pre-header .additional-shop-info li,.pre-header .additional-nav li{font-size:11px!important;padding-right:6px!important;margin-right:6px!important}}";(document.head||document.documentElement).appendChild(st);}
   var CART_KEY = "motomoto_cart_v1";
   var ORDERS_KEY = "motomoto_orders_v1";
   var FAVS_KEY = "motomoto_favs_v1";
@@ -192,6 +193,7 @@
     document.body.appendChild(toast);
 
     setTimeout(function () {
+  if(!document.getElementById("mm-preheader-fix")){var st=document.createElement("style");st.id="mm-preheader-fix";st.textContent="@media(min-width:992px){.pre-header .row::before,.pre-header .row::after{display:none!important}.pre-header .row{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important}.pre-header .additional-shop-info,.pre-header .additional-nav{width:auto!important;float:none!important;flex:0 0 auto!important;white-space:nowrap!important}.pre-header .additional-shop-info ul,.pre-header .additional-nav ul{float:none!important;margin:0!important;display:flex!important;align-items:center!important;flex-wrap:nowrap!important}.pre-header .additional-shop-info li,.pre-header .additional-nav li{float:none!important;white-space:nowrap!important;font-size:12px!important;padding-right:9px!important;margin-right:9px!important}.pre-header .additional-shop-info li:last-child,.pre-header .additional-nav li:last-child{padding-right:0!important;margin-right:0!important}}@media(min-width:992px) and (max-width:1199px){.pre-header .additional-shop-info li,.pre-header .additional-nav li{font-size:11px!important;padding-right:6px!important;margin-right:6px!important}}";(document.head||document.documentElement).appendChild(st);}
       if (toast && toast.parentNode) toast.remove();
     }, 3200);
   }
@@ -1394,9 +1396,11 @@
     setTimeout(enhanceDetailPage, 250);
 
     var observer = new MutationObserver(function () {
+  if(!document.getElementById("mm-preheader-fix")){var st=document.createElement("style");st.id="mm-preheader-fix";st.textContent="@media(min-width:992px){.pre-header .row::before,.pre-header .row::after{display:none!important}.pre-header .row{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important}.pre-header .additional-shop-info,.pre-header .additional-nav{width:auto!important;float:none!important;flex:0 0 auto!important;white-space:nowrap!important}.pre-header .additional-shop-info ul,.pre-header .additional-nav ul{float:none!important;margin:0!important;display:flex!important;align-items:center!important;flex-wrap:nowrap!important}.pre-header .additional-shop-info li,.pre-header .additional-nav li{float:none!important;white-space:nowrap!important;font-size:12px!important;padding-right:9px!important;margin-right:9px!important}.pre-header .additional-shop-info li:last-child,.pre-header .additional-nav li:last-child{padding-right:0!important;margin-right:0!important}}@media(min-width:992px) and (max-width:1199px){.pre-header .additional-shop-info li,.pre-header .additional-nav li{font-size:11px!important;padding-right:6px!important;margin-right:6px!important}}";(document.head||document.documentElement).appendChild(st);}
       enhanceProductCards();
       enhanceDetailPage();
     });
     observer.observe(document.body, { childList: true, subtree: true });
   });
 })();
+
