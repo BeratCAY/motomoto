@@ -124,7 +124,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/kask-agv.jpg",
+    resim: "assets/pages/img/products/7.jpg",
     aciklama: "El işçiliği PB e-cLc fiber dış kabuğu, VAS geniş vizör mekanizması ve üstün darbe sönümleme mimarisiyle sport-touring segmentinin referans kaskıdır.",
     ozellikler: {
       "Sertifika": "ECE 22.06",
@@ -143,7 +143,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-101.jpg",
+    resim: "assets/pages/img/products/8.jpg",
     aciklama: "Ultra hafif karbon fiber dış kabuk, rüzgar tünelinde optimize edilmiş arka spoyler ve acil durum yanak pedi çıkarma sistemi ile yüksek hız stabilitesi sunar.",
     ozellikler: {
       "Sertifika": "ECE 22.06",
@@ -162,7 +162,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-122.jpg",
+    resim: "assets/pages/img/products/9.jpg",
     aciklama: "Yüksek hava akışı sağlayan geniş file panelleri ve çıkarılabilir D-Dry su geçirmez iç astarıyla sıcak ve değişken bahar/yaz sürüşleri için idealdir.",
     ozellikler: {
       "Koruma Seviyesi": "CE EN 1621.1 Kompozit Omuz & Dirsek",
@@ -181,7 +181,7 @@ const varsayilanUrunler = [
     stok: "Sınırlı Stok",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-123.jpg",
+    resim: "assets/pages/img/products/10.jpg",
     aciklama: "3 katmanlı modüler yapısı, Hydratex su geçirmez membranı, çıkarılabilir termal içliği ve SEEFLEX Seviye 2 korumalarıyla zorlu macera rotalarına hazırdır.",
     ozellikler: {
       "Koruma Seviyesi": "CE Seviye 2 SEEFLEX Omuz & Dirsek",
@@ -200,7 +200,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-119.jpg",
+    resim: "assets/pages/img/products/11.jpg",
     aciklama: "Perfore keçi derisi ve 3D file panelleri sayesinde sıcak havalarda maksimum nefes alabilirlik sağlarken sert karbon mafsal korumasıyla güvenliği korur.",
     ozellikler: {
       "Malzeme": "Perfore Keçi Derisi & 3D File",
@@ -219,7 +219,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/bot-sidi.jpg",
+    resim: "assets/pages/img/products/12.jpg",
     aciklama: "Günlük sneaker görünümünün altında D3O bilek korumaları, T-Dry su geçirmez membran ve Groundtrax kaymaz taban teknolojisini birleştirir.",
     ozellikler: {
       "Koruma": "D3O Darbe Emici Bilek & Burun Takviyesi",
@@ -238,7 +238,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-105.jpg",
+    resim: "assets/pages/img/products/13.jpg",
     aciklama: "Çift Bluetooth 5.1 çipi sayesinde aynı anda navigasyon sesi ve interkom görüşmesi yapabilen, CVC gürültü engelleyicili fiyat/performans interkom seti.",
     ozellikler: {
       "Bağlantı": "Bluetooth 5.1 (Evrensel İnterkom Eşleşme)",
@@ -257,7 +257,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-106.jpg",
+    resim: "assets/pages/img/products/14.jpg",
     aciklama: "13.5 mm özel sertleştirilmiş çelik pim, 3D pozisyon algılama sensörü ve 100 dB yüksek sesli alarm sistemiyle motosikletiniz için en üst düzey park güvenliği sağlar.",
     ozellikler: {
       "Güvenlik Seviyesi": "ABUS Seviye 18 / 20",
@@ -276,7 +276,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-102.jpg",
+    resim: "assets/pages/img/products/15.jpg",
     aciklama: "FIM ve ECE 22.06 homologasyonlu 6K karbon fiber dış kabuk, geniş yarış vizörü ve acil durum yanak pedi sistemi ile pist ve yüksek hız sürüşlerine uygundur.",
     ozellikler: {
       "Sertifika": "ECE 22.06 & FIM Racing",
@@ -295,7 +295,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-103.jpg",
+    resim: "assets/pages/img/products/16.jpg",
     aciklama: "P/J çift homologasyonlu çene açılır yapı, düşük rüzgar sesi izolasyonu ve entegre güneş vizörü ile uzun mesafe touring sürüşlerinde üst düzey sessizlik sunar.",
     ozellikler: {
       "Sertifika": "ECE 22.06 (P/J Çift Onaylı)",
@@ -314,7 +314,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-104.jpg",
+    resim: "assets/pages/img/products/17.jpg",
     aciklama: "Lexan polikarbonat dış kabuk, ayarlanabilir VPS güneş vizörü, AirBooster havalandırma teknolojisi ve NERS acil durum ped çıkarma sistemi içerir.",
     ozellikler: {
       "Sertifika": "ECE 22.06",
@@ -333,7 +333,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/kask-shoei.jpg",
+    resim: "assets/pages/img/products/18.jpg",
     aciklama: "Airfit şişirilebilir yanak pedi sistemi ile yüz formuna tam uyum sağlayan Ultra TCT karbon kompozit kabuklu hafif spor kask.",
     ozellikler: {
       "Sertifika": "ECE 22.06",
@@ -352,7 +352,7 @@ const varsayilanUrunler = [
     stok: "Sınırlı Stok",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/kask-agv.jpg",
+    resim: "assets/pages/img/products/19.jpg",
     aciklama: "3 katmanlı Flex darbe yönetim astarı, manyetik Magnefusion yanak pedleri ve geniş gözlük açıklığı ile arazi ve enduro sürüşleri için üretilmiştir.",
     ozellikler: {
       "Sertifika": "ECE 22.06 & DOT",
@@ -371,7 +371,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-101.jpg",
+    resim: "assets/pages/img/products/20.jpg",
     aciklama: "4 noktadan kilitlenen VZ300 optik sınıf 1 vizörü, çok eksenli karbon/cam elyaf kabuğu ve dahili UV380 güneş vizörü ile yüksek sürüş konforu sunar.",
     ozellikler: {
       "Sertifika": "ECE 22.06",
@@ -390,7 +390,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-102.jpg",
+    resim: "assets/pages/img/products/21.jpg",
     aciklama: "MotoGP standartlarında FIM yarış sertifikasına sahip karbon fiber dış kabuk, hızlı vizör değişim mekanizması ve yüksek aerodinamik denge.",
     ozellikler: {
       "Sertifika": "ECE 22.06 & FIM FRHPhe-01",
@@ -409,7 +409,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-103.jpg",
+    resim: "assets/pages/img/products/22.jpg",
     aciklama: "Japon mühendisliği Wake Stabilizer hava yönlendirici kanatçıklar ve A.C.T.-EVO yüksek mukavemetli fiber kabuk ile rüzgar direncini minimuma indirir.",
     ozellikler: {
       "Sertifika": "ECE 22.06 & JIS",
@@ -428,7 +428,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-104.jpg",
+    resim: "assets/pages/img/products/23.jpg",
     aciklama: "Hem terekli enduro hem tereksiz naked/touring formunda kullanılabilen 3'ü 1 arada modüler yapı, A3S buğu önleme sistemi ve geniş görüş açısı.",
     ozellikler: {
       "Sertifika": "ECE 22.06",
@@ -447,7 +447,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/mont-alpinestars.jpg",
+    resim: "assets/pages/img/products/24.jpg",
     aciklama: "1.3 mm yarış sınıfı tam tahıllı sığır derisi, dış omuz DFS sürtünme kaydırıcıları ve Tech-Air hava yastığı uyumlu esnek panellerle donatılmıştır.",
     ozellikler: {
       "Malzeme": "1.3 mm Tam Tahıllı Sığır Derisi",
@@ -466,7 +466,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-120.jpg",
+    resim: "assets/pages/img/products/25.jpg",
     aciklama: "Lazer delikli havalandırmalı Tutu sığır derisi, değiştirilebilir alüminyum omuz plakaları ve S1 bi-elastik kumaş paneller ile sportif ergonomi sağlar.",
     ozellikler: {
       "Malzeme": "Perfore Tutu Sığır Derisi",
@@ -485,7 +485,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-121.jpg",
+    resim: "assets/pages/img/products/26.jpg",
     aciklama: "Ön, arka ve kol bölgelerindeki geniş polyester file panelleriyle en sıcak yaz günlerinde bile maksimum hava sirkülasyonu sağlayan hafif şehir montu.",
     ozellikler: {
       "Koruma Seviyesi": "SEESMART CE Seviye 1 Omuz & Dirsek",
@@ -504,7 +504,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-122.jpg",
+    resim: "assets/pages/img/products/27.jpg",
     aciklama: "Su geçirmez ve rüzgar kesici H2Out membran, çıkarılabilir 100 gr termal astar ve dış Warrior omuz korumaları ile dört mevsim kullanıma uygundur.",
     ozellikler: {
       "Membran": "Su Geçirmez Nefes Alabilir H2Out",
@@ -523,7 +523,7 @@ const varsayilanUrunler = [
     stok: "Sınırlı Stok",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-123.jpg",
+    resim: "assets/pages/img/products/28.jpg",
     aciklama: "2 katmanlı Gore-Tex Performance Shell dış katman, omuz ve dirseklerde 630D Cordura® takviyeler ve D3O Seviye 2 tam koruma paketi ile kıtalararası rotalar için tasarlandı.",
     ozellikler: {
       "Membran": "Gore-Tex Guaranteed To Keep You Dry",
@@ -542,7 +542,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-124.jpg",
+    resim: "assets/pages/img/products/29.jpg",
     aciklama: "Günlük şehir kullanımına uygun rüzgar ve yağmur dirençli 3 katmanlı softshell dış kumaş, esnek D3O korumalar ve çıkarılabilir kapüşon.",
     ozellikler: {
       "Koruma": "D3O Omuz & Dirsek Korumaları",
@@ -561,7 +561,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/mont-alpinestars.jpg",
+    resim: "assets/pages/img/products/30.jpg",
     aciklama: "Kadın anatomisine özel kesim, BWTECH Classic su geçirmez membran, Shelltech termal içlik ve ayarlanabilir Protect Flex Alpha dirsek korumaları.",
     ozellikler: {
       "Kalıp": "Body Fit Kadın Ergonomik Kesim",
@@ -580,7 +580,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-120.jpg",
+    resim: "assets/pages/img/products/31.jpg",
     aciklama: "Hafif yapısı, IX-Profex Seviye 1 nefes alabilir ince korumaları ve geniş file yüzeyleri ile yaz aylarında konforlu şehir sürüşleri sunar.",
     ozellikler: {
       "Koruma": "IX-Profex CE Seviye 1 Omuz & Dirsek",
@@ -599,7 +599,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-121.jpg",
+    resim: "assets/pages/img/products/32.jpg",
     aciklama: "Raintex su geçirmez membran, çıkarılabilir kalın termal astar, Night Eye gece görüş reflektör panelleri ve Easy Cuff bilek bağlantı sistemi.",
     ozellikler: {
       "Membran": "Raintex Su Geçirmez Nefes Alabilir",
@@ -618,7 +618,7 @@ const varsayilanUrunler = [
     stok: "Sınırlı Stok",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-117.jpg",
+    resim: "assets/pages/img/products/33.jpg",
     aciklama: "MotoGP sürücülerinin kullandığı karbon fiber ve titanyum mafsal korumaları, keçi derisi avuç içi ve Aramid elyaf dikişleriyle zirve koruma sunar.",
     ozellikler: {
       "Koruma": "Karbon Fiber & Titanyum Mafsal Plakaları",
@@ -637,7 +637,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-118.jpg",
+    resim: "assets/pages/img/products/34.jpg",
     aciklama: "TPR esnek parmak eklem korumaları, yüksek hava akışlı 3D air mesh üst yüzey ve dokunmatik ekran uyumlu parmak uçlarıyla sıcak hava maceralarına uygundur.",
     ozellikler: {
       "Malzeme": "Keçi Derisi & 3D Air Mesh",
@@ -656,7 +656,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-119.jpg",
+    resim: "assets/pages/img/products/35.jpg",
     aciklama: "2-in-1 teknolojisi sayesinde tek eldivende hem serin tutan astarsız yazlık bölme hem de %100 su geçirmez Gore-Tex kışlık bölme sunar.",
     ozellikler: {
       "Teknoloji": "Gore-Tex 2-in-1 Çift Bölme Sistemi",
@@ -675,7 +675,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/eldiven-five.jpg",
+    resim: "assets/pages/img/products/36.jpg",
     aciklama: "Gore-Tex su geçirmez membran ve Primaloft Silver termal yalıtım dolgusu ile dondurucu kış sürüşlerinde elleri sıcak ve kuru tutar.",
     ozellikler: {
       "Membran": "Gore-Tex %100 Su Geçirmez",
@@ -694,7 +694,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-115.jpg",
+    resim: "assets/pages/img/products/37.jpg",
     aciklama: "Yumuşak tam tahıllı Nappa keçi derisi, Gore-Tex nefes alabilir su geçirmez zar ve Thinsulate termal astarı zarif şehir tasarımıyla buluşturur.",
     ozellikler: {
       "Malzeme": "Tam Tahıllı Nappa Keçi Derisi",
@@ -713,7 +713,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-111.jpg",
+    resim: "assets/pages/img/products/38.jpg",
     aciklama: "Çıkarılabilir biyomekanik iç patik sistemi, değiştirilebilir magnezyum burun kaydırıcıları ve yüksek esnekliğe sahip mikrofiber gövde.",
     ozellikler: {
       "Koruma": "Çıkarılabilir Biyomekanik İç Patik",
@@ -732,7 +732,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-112.jpg",
+    resim: "assets/pages/img/products/39.jpg",
     aciklama: "D-Axial mafsallı bilek burkulma önleme sistemi, değiştirilebilir magnezyum topuk ve burun plakaları ile sıcak havalarda ferahlık sağlayan perfore yapı.",
     ozellikler: {
       "Koruma": "D-Axial TPU Bilek Koruma Sistemi",
@@ -751,7 +751,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-113.jpg",
+    resim: "assets/pages/img/products/40.jpg",
     aciklama: "Yağlı tam tahıllı deri dış yüzey, Drytex su geçirmez membran, çift ayarlanabilir GH plastik tokalar ve arazi tutuşlu taban.",
     ozellikler: {
       "Malzeme": "Yağlı Tam Tahıllı Sığır Derisi",
@@ -770,7 +770,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-114.jpg",
+    resim: "assets/pages/img/products/41.jpg",
     aciklama: "Orta bilek yüksekliği sayesinde hem spor sürüşlerde koruma hem de motosikletten indikten sonra yürüyüş konforu sunan Technomicro bot.",
     ozellikler: {
       "Malzeme": "Suya Dayanıklı Technomicro Mikrofiber",
@@ -789,7 +789,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/interkom-cardo.jpg",
+    resim: "assets/pages/img/products/42.jpg",
     aciklama: "SOUND BY Harman Kardon hoparlör ve mikrofon mimarisi, tek tıkla Open Mesh ve Group Mesh iletişimi, 20 dakikada 3.5 saatlik hızlı şarj desteği.",
     ozellikler: {
       "Ses Sistemi": "SOUND BY Harman Kardon HD Hoparlör",
@@ -808,7 +808,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-105.jpg",
+    resim: "assets/pages/img/products/43.jpg",
     aciklama: "4 sürücüye kadar canlı Bluetooth interkom bağlantısı, 40 mm JBL ses profilleri, doğal sesli komut algılama ve su geçirmez ince gövde.",
     ozellikler: {
       "Kapasite": "4 Sürücüye Kadar (1.2 km Menzil)",
@@ -827,7 +827,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-106.jpg",
+    resim: "assets/pages/img/products/44.jpg",
     aciklama: "Piyasadaki en ince Mesh 2.0 iletişim ünitelerinden biri olup tüm kask tasarımlarına aerodinamik olarak uyum sağlar ve 24 kişiye kadar grup sürüşünü destekler.",
     ozellikler: {
       "Bağlantı": "Mesh 2.0 & Bluetooth 5.0",
@@ -846,7 +846,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-107.jpg",
+    resim: "assets/pages/img/products/45.jpg",
     aciklama: "1680D balistik naylon gövde, 5 litreden 8 litreye genişleyebilen hacim, su geçirmez yağmurluk kılıfı ve güçlü manyetik taban sabitleme.",
     ozellikler: {
       "Hacim": "5 - 8 Litre Genişleyebilir",
@@ -865,7 +865,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-108.jpg",
+    resim: "assets/pages/img/products/46.jpg",
     aciklama: "1.5 mm kalınlığında doğal alüminyum gövde, güçlendirilmiş teknopolimer köşe korumaları ve 1 adet tam kapalı kask alabilen 42 litre iç hacim.",
     ozellikler: {
       "Hacim": "42 Litre (1 Kapalı Kask Kapasiteli)",
@@ -884,7 +884,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-109.jpg",
+    resim: "assets/pages/img/products/47.jpg",
     aciklama: "420D Cordura® Lite dış kabuk, çıkarılabilir beyaz su geçirmez iç astar ve tüm motosiklet selelerine bağlanabilen evrensel kanca sistemi.",
     ozellikler: {
       "Hacim": "30 Litre %100 Su Geçirmez",
@@ -903,7 +903,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/interkom-cardo.jpg",
+    resim: "assets/pages/img/products/48.jpg",
     aciklama: "Sold Secure Gold onaylı 14 mm sertleştirilmiş çelik kelepçe, 100 dB titreşim duyarlı alarm modülü ve gidon hatırlatma kablosu kutuya dahildir.",
     ozellikler: {
       "Güvenlik": "Sold Secure Gold Sertifikalı",
@@ -922,7 +922,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-105.jpg",
+    resim: "assets/pages/img/products/49.jpg",
     aciklama: "O-Ring, X-Ring ve Z-Ring zincirlerle tam uyumlu PTFE katkılı beyaz zincir yağı (400 ml), C1 zincir temizleyici ve 3 taraflı zincir temizleme fırçası seti.",
     ozellikler: {
       "Set İçeriği": "Motul C2+ Yağ (400ml) + C1 Temizleyici + Fırça",
@@ -941,7 +941,7 @@ const varsayilanUrunler = [
     stok: "Stokta Var",
     sliderdaGoster: false,
     sliderSlogan: "",
-    resim: "assets/pages/img/products/ekipman-106.jpg",
+    resim: "assets/pages/img/products/50.jpg",
     aciklama: "Çift kademeli patentli kilitleme mekanizması, 22-32 mm gidon uyumlu CNC alüminyum bağlantı ayağı ve telefon kamerasını koruyan titreşim sönümleyici modül.",
     ozellikler: {
       "Kilit Sistemi": "Patentli Çift Kademeli Mekanik Kilit",
@@ -1047,6 +1047,7 @@ function duyurulariGetir() {
   }
   return JSON.parse(kayitli);
 }
+
 
 
 
